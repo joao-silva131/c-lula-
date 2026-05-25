@@ -263,13 +263,108 @@ const questions = [
   }
 ];
 
-for(let i=11;i<=30;i++){
-  questions.push({
-    q:`Questão ${i}: Qual organela está relacionada diretamente à síntese e transporte de proteínas?`,
-    options:['Lisossomo','RER','Peroxissomo','Vacúolo'],
-    answer:1
-  });
+questions.push(
+{
+  q:'Qual organela participa da respiração celular?',
+  options:['Mitocôndria','Lisossomo','Golgi','Vacúolo'],
+  answer:0
+},
+{
+  q:'Onde ocorre a síntese de proteínas?',
+  options:['Ribossomos','Vacúolos','Lisossomos','Peroxissomos'],
+  answer:0
+},
+{
+  q:'Qual organela modifica e empacota proteínas?',
+  options:['Complexo de Golgi','REL','Mitocôndria','Vacúolo'],
+  answer:0
+},
+{
+  q:'Qual organela está relacionada à digestão intracelular?',
+  options:['Lisossomo','Mitocôndria','Centríolo','RER'],
+  answer:0
+},
+{
+  q:'Qual organela produz lipídios?',
+  options:['REL','RER','Golgi','Ribossomo'],
+  answer:0
+},
+{
+  q:'Qual organela possui DNA próprio?',
+  options:['Mitocôndria','Golgi','Lisossomo','Peroxissomo'],
+  answer:0
+},
+{
+  q:'Os cloroplastos são encontrados em:',
+  options:['Células vegetais','Células animais','Bactérias','Fungos'],
+  answer:0
+},
+{
+  q:'Qual organela forma o fuso mitótico?',
+  options:['Centríolo','Vacúolo','Golgi','REL'],
+  answer:0
+},
+{
+  q:'Qual estrutura armazena água na célula vegetal?',
+  options:['Vacúolo','Lisossomo','Mitocôndria','Ribossomo'],
+  answer:0
+},
+{
+  q:'Qual organela realiza desintoxicação celular?',
+  options:['Peroxissomo','Ribossomo','Golgi','Vacúolo'],
+  answer:0
+},
+{
+  q:'Qual organela possui ribossomos aderidos?',
+  options:['RER','REL','Golgi','Vacúolo'],
+  answer:0
+},
+{
+  q:'Qual organela NÃO possui membrana?',
+  options:['Ribossomo','Mitocôndria','Golgi','Lisossomo'],
+  answer:0
+},
+{
+  q:'Os plastos estão presentes principalmente em:',
+  options:['Vegetais','Animais','Fungos','Protozoários'],
+  answer:0
+},
+{
+  q:'Qual organela secreta substâncias?',
+  options:['Complexo de Golgi','Mitocôndria','Ribossomo','Peroxissomo'],
+  answer:0
+},
+{
+  q:'Qual organela contém enzimas digestivas?',
+  options:['Lisossomo','REL','RER','Vacúolo'],
+  answer:0
+},
+{
+  q:'Qual organela atua no armazenamento de cálcio?',
+  options:['REL','Golgi','Mitocôndria','Vacúolo'],
+  answer:0
+},
+{
+  q:'Qual organela participa da autofagia?',
+  options:['Lisossomo','RER','Golgi','Ribossomo'],
+  answer:0
+},
+{
+  q:'A produção de ATP ocorre em:',
+  options:['Mitocôndria','Vacúolo','Golgi','REL'],
+  answer:0
+},
+{
+  q:'Qual organela participa da fotossíntese?',
+  options:['Cloroplasto','Lisossomo','Golgi','RER'],
+  answer:0
+},
+{
+  q:'Qual organela é responsável pela síntese de proteínas para exportação?',
+  options:['RER','REL','Peroxissomo','Vacúolo'],
+  answer:0
 }
+);
 
 const quizForm = document.getElementById('quizForm');
 
