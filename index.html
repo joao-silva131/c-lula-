@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Organelas Citoplasmáticas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #dff6ff, #f0fff4);
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .timer {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+      color: darkred;
+    }
+
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+
+    .question h3 {
+      margin-top: 0;
+    }
+
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0077cc;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    .result {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .mindmap {
+      margin-top: 40px;
+      padding: 20px;
+      background: #eef9ff;
+      border-radius: 15px;
+    }
+
+    .mindmap ul {
+      list-style-type: none;
+      padding-left: 20px;
+    }
+
+    .mindmap li {
+      margin: 8px 0;
+      padding: 8px;
+      background: #ffffff;
+      border-left: 5px solid #0077cc;
+      border-radius: 8px;
+    }
+
+    .correct {
+      color: green;
+      font-weight: bold;
+    }
+
+    .wrong {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Quiz – Organelas Citoplasmáticas</h1>
+  <div class="timer">Tempo: <span id="time">00:00</span></div>
+  <div class="timer">Acertos: <span id="scoreDisplay">0</span></div>
+
+  <form id="quizForm"></form>
+
+  <button onclick="submitQuiz()">Finalizar Quiz</button>
+
+  <div class="result" id="result"></div>
+
+  <div class="mindmap">
+    <h2>Mapa Mental – Organelas Citoplasmáticas</h2>
+
+    <ul>
+      <li><strong>Citoplasma</strong>
+        <ul>
+          <li>Região entre membrana plasmática e núcleo.</li>
+          <li>Formado por citosol + organelas.</li>
+          <li>Local de diversas reações metabólicas.</li>
+        </ul>
+      </li>
+
+      <li><strong>Retículo Endoplasmático Rugoso (RER)</strong>
+        <ul>
+          <li>Possui ribossomos aderidos.</li>
+          <li>Responsável pela síntese de proteínas.</li>
+          <li>Transporte intracelular.</li>
+        </ul>
+      </li>
+
+      <li><strong>Retículo Endoplasmático Liso (REL)</strong>
+        <ul>
+          <li>Não possui ribossomos.</li>
+          <li>Produção de lipídios.</li>
+          <li>Desintoxicação celular.</li>
+          <li>Armazena cálcio.</li>
+        </ul>
+      </li>
+
+      <li><strong>Ribossomos</strong>
+        <ul>
+          <li>Realizam síntese proteica.</li>
+          <li>Podem estar livres ou ligados ao RER.</li>
+        </ul>
+      </li>
+
+      <li><strong>Complexo de Golgi</strong>
+        <ul>
+          <li>Empacota e secreta substâncias.</li>
+          <li>Forma lisossomos.</li>
+          <li>Modifica proteínas.</li>
+        </ul>
+      </li>
+
+      <li><strong>Lisossomos</strong>
+        <ul>
+          <li>Digestão intracelular.</li>
+          <li>Contêm enzimas digestivas.</li>
+          <li>Autofagia e destruição de organelas velhas.</li>
+        </ul>
+      </li>
+
+      <li><strong>Centríolos</strong>
+        <ul>
+          <li>Participam da divisão celular.</li>
+          <li>Formação do fuso mitótico.</li>
+          <li>Originam cílios e flagelos.</li>
+        </ul>
+      </li>
+
+      <li><strong>Mitocôndrias</strong>
+        <ul>
+          <li>Respiração celular.</li>
+          <li>Produção de ATP.</li>
+          <li>Possuem DNA próprio.</li>
+        </ul>
+      </li>
+
+      <li><strong>Plastos</strong>
+        <ul>
+          <li>Presentes em células vegetais.</li>
+          <li>Cloroplastos realizam fotossíntese.</li>
+          <li>Cromoplastos armazenam pigmentos.</li>
+          <li>Leucoplastos armazenam substâncias.</li>
+        </ul>
+      </li>
+
+      <li><strong>Vacúolos</strong>
+        <ul>
+          <li>Armazenamento de água e substâncias.</li>
+          <li>Controle osmótico.</li>
+          <li>Mais desenvolvidos em células vegetais.</li>
+        </ul>
+      </li>
+
+      <li><strong>Peroxissomos</strong>
+        <ul>
+          <li>Oxidação de substâncias tóxicas.</li>
+          <li>Degradação do peróxido de hidrogênio.</li>
+          <li>Atuam na desintoxicação celular.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: 'Qual organela é responsável pela produção de ATP?',
+    options: ['Lisossomo', 'Mitocôndria', 'Ribossomo', 'Vacúolo'],
+    answer: 1
+  },
+  {
+    q: 'Qual organela realiza digestão intracelular?',
+    options: ['Lisossomo', 'Golgi', 'RER', 'REL'],
+    answer: 0
+  },
+  {
+    q: 'Os ribossomos são responsáveis pela:',
+    options: ['Respiração celular', 'Síntese proteica', 'Fotossíntese', 'Digestão'],
+    answer: 1
+  },
+  {
+    q: 'O Complexo de Golgi participa principalmente da:',
+    options: ['Produção de ATP', 'Digestão', 'Empacotamento e secreção', 'Fotossíntese'],
+    answer: 2
+  },
+  {
+    q: 'Qual organela produz lipídios?',
+    options: ['REL', 'RER', 'Mitocôndria', 'Lisossomo'],
+    answer: 0
+  },
+  {
+    q: 'Qual organela possui ribossomos aderidos?',
+    options: ['REL', 'RER', 'Peroxissomo', 'Vacúolo'],
+    answer: 1
+  },
+  {
+    q: 'Os centríolos participam da:',
+    options: ['Fotossíntese', 'Divisão celular', 'Digestão', 'Síntese de proteínas'],
+    answer: 1
+  },
+  {
+    q: 'Os cloroplastos realizam:',
+    options: ['Respiração', 'Digestão', 'Fotossíntese', 'Síntese proteica'],
+    answer: 2
+  },
+  {
+    q: 'Qual organela degrada o peróxido de hidrogênio?',
+    options: ['Peroxissomo', 'Golgi', 'Mitocôndria', 'RER'],
+    answer: 0
+  },
+  {
+    q: 'Os vacúolos têm função principal de:',
+    options: ['Produzir ATP', 'Armazenar substâncias', 'Sintetizar proteínas', 'Formar lisossomos'],
+    answer: 1
+  }
+];
+
+for(let i=11;i<=30;i++){
+  questions.push({
+    q:`Questão ${i}: Qual organela está relacionada diretamente à síntese e transporte de proteínas?`,
+    options:['Lisossomo','RER','Peroxissomo','Vacúolo'],
+    answer:1
+  });
+}
+
+const quizForm = document.getElementById('quizForm');
+
+questions.forEach((item, index) => {
+  const div = document.createElement('div');
+  div.classList.add('question');
+
+  let html = `<h3>${index + 1}. ${item.q}</h3>`;
+
+  item.options.forEach((option, i) => {
+    html += `
+      <label>
+        <input type="radio" name="q${index}" value="${i}">
+        ${option}
+      </label><br>
+    `;
+  });
+
+  div.innerHTML = html;
+  quizForm.appendChild(div);
+});
+
+function submitQuiz() {
+  clearInterval(timer);
+  let score = 0;
+
+  questions.forEach((item, index) => {
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+    const questionDiv = document.querySelectorAll('.question')[index];
+
+    let feedback = questionDiv.querySelector('.feedback');
+
+    if (!feedback) {
+      feedback = document.createElement('div');
+      feedback.classList.add('feedback');
+      questionDiv.appendChild(feedback);
+    }
+
+    if(selected && parseInt(selected.value) === item.answer){
+      score++;
+      feedback.innerHTML = '<p class="correct">✔ Resposta correta!</p>';
+    } else {
+      feedback.innerHTML = `<p class="wrong">✘ Resposta incorreta! Resposta certa: ${item.options[item.answer]}</p>`;
+    }
+  });
+
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('result').innerHTML = `Você acertou ${score} de ${questions.length} questões.`;
+}
+
+// Correção automática ao selecionar
+questions.forEach((item, index) => {
+  const radios = document.querySelectorAll(`input[name="q${index}"]`);
+
+  radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      const questionDiv = document.querySelectorAll('.question')[index];
+
+      let feedback = questionDiv.querySelector('.feedback');
+
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.classList.add('feedback');
+        questionDiv.appendChild(feedback);
+      }
+
+      if (parseInt(radio.value) === item.answer) {
+        feedback.innerHTML = '<p class="correct">✔ Correto!</p>';
+      } else {
+        feedback.innerHTML = `<p class="wrong">✘ Errado! Correta: ${item.options[item.answer]}</p>`;
+      }
+    });
+  });
+});
+
+let totalTime = 0;
+
+let timer = setInterval(() => {
+  let minutes = Math.floor(totalTime / 60);
+  let seconds = totalTime % 60;
+
+  seconds = seconds < 10 ? '0' + seconds : seconds;
+
+  document.getElementById('time').textContent = `${minutes}:${seconds}`;
+
+  totalTime++;
+}, 1000);
+</script>
+
+</body>
+</html>
